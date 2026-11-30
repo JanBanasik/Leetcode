@@ -1,14 +1,10 @@
-
 class Solution:
     def findLonelyPixel(self, picture: List[List[str]]) -> int:
-        positions = {
-            (i, row.index('B'))
-            for i, row in enumerate(picture)
-            if row.count('B') == 1
-        }
+        rows = [row.count('B') for row in picture]
+        cols = [col.count('B') for col in zip(*picture)]
 
         return sum(
-            (col.index('B'), j) in positions
-            for j, col in enumerate(zip(*picture))
-            if col.count('B') == 1
+            pixel == 'B' and rows[i] == cols[j] == 1
+            for i, row in enumerate(picture)
+            for j, pixel in enumerate(row)
         )
