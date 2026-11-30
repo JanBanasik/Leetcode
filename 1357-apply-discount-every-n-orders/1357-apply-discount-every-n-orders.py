@@ -2,21 +2,15 @@ class Cashier:
 
     def __init__(self, n: int, discount: int, products: List[int], prices: List[int]):
         self.n = n
-        self.discount = discount
-        self.products = products
-        self.prices = prices
-        self.k_th_client = 1
+        self.discount = 1 - discount / 100
+        self.prices = dict(zip(products, prices))
+        self.client_no = 0
 
     def getBill(self, product: List[int], amount: List[int]) -> float:
-        total_bill = 0
-        total_discount = 0
-        for i in range(len(product)):
-            total_bill += self.prices[self.products.index(product[i])] * amount[i]
-        if self.k_th_client % self.n == 0:
-            self.k_th_client +=1
-            return total_bill * ((100 - self.discount) / 100)
-        self.k_th_client +=1
-        return total_bill
+
+        self.client_no +=1
+        total = sum(self.prices[p] * a for p, a in zip(product, amount))
+        return total * self.discount if self.client_no % self.n == 0 else total
 
         
 
